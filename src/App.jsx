@@ -1,0 +1,57 @@
+import { useEffect, useState } from "react";
+import "./App.css";
+
+function App() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  // Toggle theme handler
+  const handleToggleTheme = () => {
+    setIsDarkMode((prev) => !prev);
+  };
+
+  // Apply theme class on mount and whenever theme changes
+  useEffect(() => {
+    document.body.classList.remove("theme-dark", "theme-light");
+    document.body.classList.add(isDarkMode ? "theme-dark" : "theme-light");
+  }, [isDarkMode]);
+
+  return (
+    <>
+      {/* Navbar */}
+      <nav className="navbar">
+        <div className="nav-left">Simple Dark Theme</div>
+        <div className="nav-right">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Service</a>
+          <button className="theme-toggle-btn" onClick={handleToggleTheme}>
+            <span className="theme-icon">{isDarkMode ? "☀️" : "🌙"}</span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="hero-left">
+          <h1>Welcome to My Simple Dark Theme Page</h1>
+          <p>
+            This is a short description of the page. It’s fully responsive and
+            supports light/dark themes. You can easily customize it or connect
+            it with your React theme toggle functionality.
+          </p>
+          <button className="see-more-btn">See More</button>
+        </div>
+        <div className="hero-right">
+          <img src="../src/assets/images/nature-image.jpg" alt="Hero" />
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <p>© 2025 Simple Dark Theme. All rights reserved.</p>
+      </footer>
+    </>
+  );
+}
+
+export default App;
