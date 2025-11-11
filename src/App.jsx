@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
+import BannerImg from "../public/nature-image.jpg";
 import "./App.css";
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme === "dark";
+  });
 
   // Toggle theme handler
   const handleToggleTheme = () => {
@@ -13,6 +17,7 @@ function App() {
   useEffect(() => {
     document.body.classList.remove("theme-dark", "theme-light");
     document.body.classList.add(isDarkMode ? "theme-dark" : "theme-light");
+    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
   }, [isDarkMode]);
 
   return (
@@ -42,7 +47,7 @@ function App() {
           <button className="see-more-btn">See More</button>
         </div>
         <div className="hero-right">
-          <img src="../src/assets/images/nature-image.jpg" alt="Hero" />
+          <img src={BannerImg} alt="Hero" />
         </div>
       </section>
 
