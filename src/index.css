@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* for dark:class of tailwindcss */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ========== THEME VARIABLES ========== */
 :root {
   --transition: 0.3s ease;

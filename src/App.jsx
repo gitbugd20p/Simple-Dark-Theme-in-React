@@ -15,6 +15,11 @@ function App() {
 
   // Apply theme class on mount and whenever theme changes
   useEffect(() => {
+    // for tailwindcss dark:class
+    const root = document.documentElement;
+    isDarkMode ? root.classList.add("dark") : root.classList.remove("dark");
+
+    // for manual theme-dark classes
     document.body.classList.remove("theme-dark", "theme-light");
     document.body.classList.add(isDarkMode ? "theme-dark" : "theme-light");
     localStorage.setItem("theme", isDarkMode ? "dark" : "light");
@@ -26,9 +31,25 @@ function App() {
       <nav className="navbar">
         <div className="nav-left">Simple Dark Theme</div>
         <div className="nav-right">
-          <a href="#">Home</a>
-          <a href="#">About</a>
-          <a href="#">Service</a>
+          <a
+            href="#"
+            className="rounded px-3 py-2 text-black hover:bg-gray-200 dark:bg-red-700 dark:text-white dark:hover:bg-gray-200 dark:hover:!text-black"
+          >
+            Home
+          </a>
+
+          <a
+            href="#"
+            className="rounded px-3 py-2 text-black hover:bg-gray-200 dark:bg-red-700 dark:text-white dark:hover:bg-gray-200 dark:hover:!text-black"
+          >
+            About
+          </a>
+          <a
+            href="#"
+            className="rounded px-3 py-2 text-black hover:bg-gray-200 dark:bg-red-700 dark:text-white dark:hover:bg-gray-200 dark:hover:!text-black"
+          >
+            Service
+          </a>
           <button className="theme-toggle-btn" onClick={handleToggleTheme}>
             <span className="theme-icon">{isDarkMode ? "☀️" : "🌙"}</span>
           </button>
